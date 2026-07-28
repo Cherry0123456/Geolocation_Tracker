@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Geolocation Tracker</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="container py-5">
+
+    <!-- Header -->
+
+    <div class="card shadow-lg mb-4">
+
+        <div class="card-header bg-primary text-white text-center">
+
+            <h2>🌍 Geolocation Tracker</h2>
+
+            <p class="mb-0">
+                Detect your location using IP Address and GPS
+            </p>
+
+        </div>
+
+        <div class="card-body text-center">
+
+            <h5>🌐 Public IP Address</h5>
+
+            <h3 class="text-primary">{{ ip }}</h3>
+
+        </div>
+
+    </div>
+
+    <!-- IP & GPS -->
+
+    <div class="row">
+
+        <!-- IP Location -->
+
+        <div class="col-lg-6 mb-4">
+
+            <div class="card shadow h-100">
+
+                <div class="card-header bg-primary text-white">
+
+                    <h5 class="mb-0">🌐 IP Based Location</h5>
+
+                </div>
+
+                <div class="card-body">
+
+                    {% if location and location.status == "success" %}
+
+                    <table class="table table-bordered table-striped">
+
+                        <tr>
+                            <th>Country</th>
+                            <td>{{ location.country }}</td>
+                        </tr>
+
+                        <tr>
+                            <th>State</th>
+                            <td>{{ location.regionName }}</td>
+                        </tr>
+
+                        <tr>
+                            <th>City</th>
+                            <td>{{ location.city }}</td>
+                        </tr>
+
+                        <tr>
+                            <th>Latitude</th>
+                            <td>{{ location.lat }}</td>
+                        </tr>
+
+                        <tr>
+                            <th>Longitude</th>
+                            <td>{{ location.lon }}</td>
+                        </tr>
+
+                        <tr>
+                            <th>ZIP Code</th>
+                            <td>{{ location.zip }}</td>
+                        </tr>
+
+                        <tr>
+                            <th>ISP</th>
+                            <td>{{ location.isp }}</td>
+                        </tr>
+
+                    </table>
+
+                    {% else %}
+
+                    <div class="alert alert-danger">
+
+                        Unable to fetch IP Location.
+
+                    </div>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- GPS Location -->
+
+        <div class="col-lg-6 mb-4">
+
+            <div class="card shadow h-100">
+
+                <div class="card-header bg-success text-white">
+
+                    <h5 class="mb-0">📍 GPS Based Location</h5>
+
+                </div>
+
+                <div class="card-body">
+
+                    <button
+                        id="gpsBtn"
+                        class="btn btn-success w-100 mb-3"
+                        onclick="getLocation()">
+
+                        📍 Get My Actual Location
+
+                    </button>
+
+                    <div id="gpsResult">
+
+                        <div class="alert alert-secondary text-center">
+
+                            Click the button above to fetch your GPS location.
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Map -->
+
+    <div class="card shadow">
+
+        <div class="card-header bg-dark text-white">
+
+            <h5 class="mb-0">🗺 Interactive Map</h5>
+
+        </div>
+
+        <div class="card-body p-0">
+
+            {% if location and location.status == "success" %}
+
+            <iframe
+                src="/map"
+                width="100%"
+                height="550"
+                style="border:none;">
+
+            </iframe>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+
+</html>

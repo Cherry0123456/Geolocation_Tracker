@@ -1,0 +1,35 @@
+body{
+    background:#eef3f8;
+    font-family:Segoe UI, sans-serif;
+}
+
+.card{
+    border:none;
+    border-radius:15px;
+    box-shadow:0 6px 18px rgba(0,0,0,.12);
+}
+
+.card-header{
+    font-size:18px;
+    font-weight:bold;
+}
+
+.table{
+    margin-bottom:0;
+}
+
+.table th{
+    width:35%;
+}
+
+iframe{
+    border-radius:0 0 15px 15px;
+}
+
+#gpsBtn{
+    font-weight:bold;
+}
+
+.alert{
+    margin-bottom:0;
+}
